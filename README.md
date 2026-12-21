@@ -12,7 +12,7 @@ It contains no app code. It gives you a lightweight workflow so you can go from
 | `/decision` | Architecture Decision Records in `docs/adr/`. |
 | `/rules` | Standing "always/never" guidance in `docs/rules/`, injected by hooks when a prompt mentions a rule's keywords. |
 | `/state` | `docs/STATE.md`, a generated snapshot of what's in flight. A hook refreshes it at the end of every turn. |
-| `/fleet` | Optional, installed globally (`~/.claude/skills/fleet`): one supervisor session plans and delegates to worker sessions, with a context meter and handovers in `docs/handovers/`. |
+| `/fleet` | Optional, installed globally from [`extras/fleet/`](extras/fleet/INSTALL.md) into `~/.claude/skills/fleet`: one supervisor session plans and delegates to worker sessions, with a context meter and handovers in `docs/handovers/`. |
 
 ## Quick start
 
@@ -28,7 +28,7 @@ It contains no app code. It gives you a lightweight workflow so you can go from
 - [Claude Code](https://docs.claude.com/en/docs/claude-code)
 - Node.js 18+ (the hooks run two small `.mjs` scripts and have no dependencies)
 - Optional: the [GitHub CLI](https://cli.github.com/) (`gh auth login`), for the Issues mirror
-- Optional, for `/fleet`: the fleet skill in `~/.claude/skills/fleet` with its hooks merged into `~/.claude/settings.json`, plus `bash`, `jq` and a terminal backend (herdr, wezterm or ghostty). See the skill's `INSTALL.md`
+- Optional, for `/fleet`: copy `extras/fleet/` to `~/.claude/skills/fleet` and merge its hooks into `~/.claude/settings.json`; needs `bash`, `jq` and a terminal backend (herdr, wezterm or ghostty). Steps in [`extras/fleet/INSTALL.md`](extras/fleet/INSTALL.md)
 
 ## Layout
 
@@ -45,6 +45,7 @@ docs/adr/                     decisions
 docs/rules/                   rules
 docs/STATE.md, activity.md    snapshot and event log
 docs/handovers/               /fleet session handovers (created on first use)
+extras/fleet/                 the /fleet skill, to install globally (not loaded from here)
 ```
 
 ## Customising
