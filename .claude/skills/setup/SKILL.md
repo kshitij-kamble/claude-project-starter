@@ -61,6 +61,10 @@ Also ask:
 5. If `.gitignore` doesn't fit the stack (it ships Node-flavoured), adjust it.
 6. Reset the logs: `docs/backlog.md` keeps only its header; then
    `node .claude/scripts/refresh-state.mjs log "Project bootstrapped from claude-project-starter"`.
+7. Fleet: delete any `docs/handovers/` files and any `.claude/fleet/` folder copied over
+   from the starter (they belong to another project), and keep `.claude/fleet/` in
+   `.gitignore`. If `~/.claude/skills/fleet/SKILL.md` doesn't exist, mention that
+   `/fleet` (parallel supervisor + worker sessions) needs the global skill.
 
 ## 4. GitHub (only if the mirror is `on`)
 

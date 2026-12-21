@@ -18,6 +18,8 @@ npm-debug.log*
 
 # Claude Code: personal settings stay local
 .claude/settings.local.json
+# Fleet runtime state (board, briefs, reports, member registrations); handovers live in docs/handovers/
+.claude/fleet/
 
 # Editors and OS
 .vscode/*
